@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lab2-semantic-page</title>
+  <link rel="stylesheet" href="lab03styled/style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+ <header>
+  <h1>Eisha Shahid </h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+    <article id="about">
+  <h2>About Me</h2>
+  <figure>
+    <img src="profile.jpg" alt="Photo of [Eisha Shahid]" width="180">
+    <figcaption>That's me!</figcaption>
+  </figure>
+  <p>My Name is Eisha Shahid and I studied in Computer Science Department .</p>
+  </article>
+
+  <section id="skills">
+<h2>Skills I'm Building This Semester</h2>
+  <ul>
+    <li>HTML5 &amp; semantic markup</li>
+    <li> Python </li>
+    <li>Git &amp; GitHub collaboration</li>
+  </ul>
+  </section>
+
+
+  <section id="timeline">
+<h2>My Timeline So Far</h2>
+  <ol>
+    <li>Completed Lab 1: set up my environment and pushed to GitHub</li>
+    <li>Built my first static webpage</li>
+    <li>Started this semantic HTML5 profile page</li>
+  </ol>
+
+
+  </section>
+  <aside>
+  <h2>Fun Fact</h2>
+  <p>Computer science mein khahi mat ana .</p>
+  </aside>
+  <blockquote>
+  <p>"The best way to learn is by building."</p>
+</blockquote>
+
+  <section id="media">
+
+ <h2>A Short Clip</h2>
+  <video controls width="480">
+    <source src="intro.webm" type="video/webm">
+    <source src="intro.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+  </section>
+  <p><strong>Transcript summary:
+  </strong> A 30-second introduction where I talk about why I'm taking this course.</p>
+
+  <section id="contact">
+<h2>Contact Me</h2>
+  <form id="contact-form">
+    <fieldset>
+      <legend>Send me a message</legend>
+      <!-- fields go here -->
+      <button type="submit">Send</button>
+    </fieldset>
+  </form>
+<label for="name">Name</label>
+<input type="text" id="name" name="name" required>
+ 
+<label for="email">Email</label>
+<input type="email" id="email" name="email" required>
+<label for="topic">Topic</label>
+<select id="topic" name="topic">
+  <option value="general">General</option>
+  <option value="feedback">Feedback</option>
+  <option value="bug">Report a Bug</option>
+</select>
+<p>Preferred reply method:</p>
+<label><input type="radio" name="reply" value="email" checked> Email</label>
+<label><input type="radio" name="reply" value="phone"> Phone</label>
+<label><input type="checkbox" id="subscribe" name="subscribe"> Subscribe to updates</label><label for="urgency">Urgency (1 = whenever, 10 = right now)</label>
+<input type="range" id="urgency" name="urgency" min="1" max="10" value="5">
+<label for="message">Message</label>
+<textarea id="message" name="message" rows="4" required minlength="10"></textarea>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2026 EIsha Shahid</p>
+  <p>Built for CIT331</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+
+</html>
