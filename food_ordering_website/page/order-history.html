@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order History | Flavor Hub</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="../css/order-history.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <a href="home.html" class="logo">
+            Flavor Hub
+        </a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="cart.html">Cart</a>
+        </nav>
+
+    </header>
+
+    <!-- Main Section -->
+    <main class="container">
+
+        <!-- Page Heading -->
+        <section class="page-heading">
+
+            <h1>My Order History</h1>
+            <a href="dashboard.html" class="admin-dashboard-link">
+               Admin Dashboard
+           </a>
+
+            <p>
+                View your previous and current orders.
+            </p>
+
+        </section>
+
+        <!-- Orders will be displayed here -->
+        <div id="orderHistory" class="order-history"></div>
+
+        <!-- Empty Orders Message -->
+        <div id="emptyMessage" class="empty-message">
+
+            <h2>No Orders Yet</h2>
+
+            <p>
+                You haven't placed any orders yet.
+                Start exploring our delicious food menu!
+            </p>
+
+            <a href="menu.html" class="menu-button">
+                Explore Menu
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            © 2026 Flavor Hub | Food Ordering Website
+        </p>
+    </footer>
+
+    <!-- External JavaScript -->
+    <script src="../js/order-history.js"></script>
+
+</body>
+
+</html>

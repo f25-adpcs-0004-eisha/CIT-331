@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Flavor Hub</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <header class="admin-header">
+        <a href="home.html" class="brand">Flavor Hub</a>
+
+        <div class="header-right">
+            <span class="admin-label">Admin Dashboard</span>
+            <a href="order-history.html" class="history-link">Order History</a>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        <section class="page-heading">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>View customer orders and update their delivery status.</p>
+            </div>
+
+            <button type="button" id="refreshOrders" class="refresh-button">
+                Refresh Orders
+            </button>
+        </section>
+
+        <section class="dashboard-stats">
+            <article class="stat-card">
+                <span>Total Orders</span>
+                <strong id="totalOrders">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Pending Orders</span>
+                <strong id="pendingOrders">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Delivered Orders</span>
+                <strong id="deliveredOrders">0</strong>
+            </article>
+        </section>
+
+        <section class="orders-section">
+            <div class="section-heading">
+                <h2>Customer Orders</h2>
+
+                <label for="statusFilter">Filter:</label>
+                <select id="statusFilter">
+                    <option value="All">All Orders</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Preparing">Preparing</option>
+                    <option value="On the Way">On the Way</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <div id="adminOrders" class="admin-orders"></div>
+
+            <p id="noOrdersMessage" class="empty-message" hidden>
+                No orders found.
+            </p>
+        </section>
+    </main>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>
