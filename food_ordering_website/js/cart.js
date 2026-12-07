@@ -227,3 +227,29 @@ function calculateCartBreakdown(items = [], discountPercent = 0, deliveryFee = 1
     }
   };
 }
+// --- Week 3 Day 1: Checkout Customer & Cart Payload Validator ---
+function validateCheckoutDetails(customer = {}, items = []) {
+  const errors = [];
+  const name = (customer.name || "").trim();
+  const phone = (customer.phone || "").replace(/[\s-]/g, "");
+  const address = (customer.address || "").trim();
+
+  if (!Array.isArray(items) || items.length === 0) {
+    errors.push("Your cart is empty. Add at least one item before placing an order.");
+  }
+  if (name.length < 3) {
+    errors.push("Please enter a valid full name (at least 3 characters).");
+  }
+  if (!/^03\d{9}$/.test(phone)) {
+    errors.push("Please enter a valid 11-digit Pakistani mobile number (e.g., 03001234567).");
+  }
+  if (address.length < 10) {
+    errors.push("Please enter a complete delivery address.");
+  }
+
+  return {
+    isValid: errors.length === 0,
+    errors,
+    sanitizedCustomer: { name, phone, address }
+  };
+}
