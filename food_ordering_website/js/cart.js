@@ -253,3 +253,45 @@ function validateCheckoutDetails(customer = {}, items = []) {
     sanitizedCustomer: { name, phone, address }
   };
 }
+// --- Week 3 Day 2: Async Order Submission Helper ---
+async function submitOrderToServer(customer, items, breakdown, promoCode = "") {
+  const payload = {
+    customer,
+    items,
+    subtotal: breakdown.subtotal,
+    discount: breakdown.discountAmount,
+    delivery_fee: breakdown.deliveryFee,
+    total_amount: breakdown.grandTotal,
+    promo_code: (promoCode || "").trim().toUpperCase()
+  };
+
+  try {
+    const response = await fetch("../php/place_order.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+    const data = await response.json();
+
+    if (data.status === "success") {
+      return {
+        success: true,
+        orderId: data.order_id || null,
+        message: data.message || "Order placed successfully!"
+      };
+    }
+    return {
+      success: false,
+      orderId: null,
+      message: data.message || "Could not complete your order."
+    };
+  } catch (error) {
+    console.error("Order submission failed:", error);
+    return {
+      success: false,
+      orderId: null,
+      message: "Network or server error while placing order."
+    };
+  }
+}
