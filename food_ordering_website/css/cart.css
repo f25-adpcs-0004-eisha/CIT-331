@@ -211,3 +211,28 @@
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
   transition: transform 0.2s ease;
 }
+/* --- Week 3 Day 4: Order Confirmation & Validation Alert Styling --- */
+.checkout-error-list {
+  background: #fff1f0;
+  border: 1px solid #ffa39e;
+  color: #cf1322;
+  padding: 12px 16px;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.checkout-error-list li {
+  margin-left: 1.2rem;
+  margin-bottom: 4px;
+}
+
+.order-success-banner {
+  background: linear-gradient(135deg, #e8f8f0, #d1f2e1);
+  border: 1px solid #73d1a0;
+  color: #115e3b;
+  padding: 1.5rem;
+  border-radius: 14px;
+  text-align: center;
+  margin-top: 1rem;
+}
