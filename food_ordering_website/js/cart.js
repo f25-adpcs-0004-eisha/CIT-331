@@ -295,3 +295,27 @@ async function submitOrderToServer(customer, items, breakdown, promoCode = "") {
     };
   }
 }
+// --- Week 3 Day 5: Safe LocalStorage Cart Persistence Helpers ---
+const CART_STORAGE_KEY = "food_hub_cart_items";
+
+function loadSavedCartItems() {
+  try {
+    const raw = localStorage.getItem(CART_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (error) {
+    console.warn("Resetting corrupted cart storage:", error);
+    localStorage.removeItem(CART_STORAGE_KEY);
+    return [];
+  }
+}
+
+function saveCartItems(items = []) {
+  try {
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    return true;
+  } catch (error) {
+    console.error("Failed to save cart items:", error);
+    return false;
+  }
+}
