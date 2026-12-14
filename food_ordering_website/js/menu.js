@@ -333,3 +333,52 @@ async function fetchFilteredMenu(category = "All", search = "") {
     return null;
   }
 }
+// --- Week 4 Day 2: Cart Badge Updater & Add-to-Cart Toast Notification ---
+function updateNavbarCartBadge() {
+  const key = "food_hub_cart_items";
+  let cart = [];
+  try {
+    cart = JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    cart = [];
+  }
+
+  const totalCount = cart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+  const badge = document.querySelector("#cart-count, .cart-badge, .cart-count");
+  if (badge) {
+    badge.textContent = totalCount;
+    badge.style.display = totalCount > 0 ? "inline-flex" : "none";
+  }
+  return totalCount;
+}
+
+function showCartToast(message = "Item added to your cart!") {
+  let toast = document.getElementById("food-hub-toast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "food-hub-toast";
+    Object.assign(toast.style, {
+      position: "fixed",
+      bottom: "24px",
+      right: "24px",
+      background: "#1f2937",
+      color: "#fff",
+      padding: "12px 18px",
+      borderRadius: "10px",
+      fontSize: "0.9rem",
+      fontWeight: "600",
+      boxShadow: "0 8px 20px rgba(0,0,0,0.18)",
+      zIndex: "9999",
+      opacity: "0",
+      transition: "opacity 0.25s ease"
+    });
+    document.body.appendChild(toast);
+  }
+
+  toast.textContent = message;
+  toast.style.opacity = "1";
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => {
+    toast.style.opacity = "0";
+  }, 2200);
+}
