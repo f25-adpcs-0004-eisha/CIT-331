@@ -177,3 +177,30 @@ document.addEventListener("DOMContentLoaded", function () {
     displayOrders();
 
 });
+// --- Week 4 Day 1: Menu Item Add-to-Cart Helper ---
+function addMenuItemToCartStorage(item) {
+  if (!item || !item.id) return [];
+  const key = "food_hub_cart_items";
+  let cart = [];
+  try {
+    cart = JSON.parse(localStorage.getItem(key)) || [];
+  } catch {
+    cart = [];
+  }
+
+  const existingIndex = cart.findIndex((entry) => String(entry.id) === String(item.id));
+  if (existingIndex > -1) {
+    cart[existingIndex].quantity = (Number(cart[existingIndex].quantity) || 1) + 1;
+  } else {
+    cart.push({
+      id: item.id,
+      name: item.name || "Menu Item",
+      price: Number(item.price) || 0,
+      image: item.image || "",
+      quantity: 1
+    });
+  }
+
+  localStorage.setItem(key, JSON.stringify(cart));
+  return cart;
+}

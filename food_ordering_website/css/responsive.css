@@ -1,4 +1,4 @@
-/* Flavor Hub - responsive layout */
+/* Food Hub - responsive layout */
 @media (max-width: 1050px) {
   .nav-container { gap: 16px; }
   .main-nav { gap: 15px; }
