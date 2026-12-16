@@ -88,3 +88,42 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("trackingTotal").textContent =
         "Rs. " + Number(total).toLocaleString("en-PK");
 });
+// --- Week 4 Day 4: Order Tracking API Fetcher & Result Renderer ---
+async function fetchOrderStatusById(orderId) {
+  const cleanId = String(orderId || "").replace(/[^0-9]/g, "");
+  if (!cleanId) {
+    return { success: false, message: "Please enter a valid Order ID." };
+  }
+
+  try {
+    const response = await fetch(`../php/track_order.php?order_id=${encodeURIComponent(cleanId)}`);
+    if (!response.ok) throw new Error(`HTTP error ${response.status}`);
+    const data = await response.json();
+
+    if (data.status === "success" && data.order) {
+      return { success: true, order: data.order };
+    }
+    return { success: false, message: data.message || "Order not found." };
+  } catch (error) {
+    console.error("Order tracking error:", error);
+    return { success: false, message: "Unable to connect to tracking server." };
+  }
+}
+
+function renderOrderTrackingCard(container, result) {
+  if (!container) return;
+  if (!result.success) {
+    container.innerHTML = `<p class="track-error" style="color:#cf1322;font-weight:600;">${result.message}</p>`;
+    return;
+  }
+
+  const o = result.order;
+  container.innerHTML = `
+    <div class="order-status-card" style="padding:1rem;border:1px solid #d1f2e1;border-radius:12px;background:#f4fbf7;">
+      <h3>Order #${o.order_id} — ${o.order_status}</h3>
+      <p><strong>Customer:</strong> ${o.customer_name}</p>
+      <p><strong>Address:</strong> ${o.delivery_address}</p>
+      <p><strong>Total:</strong> Rs. ${Number(o.total_amount).toLocaleString("en-PK")}</p>
+    </div>
+  `;
+}
