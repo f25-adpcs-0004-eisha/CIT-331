@@ -2,7 +2,7 @@
 $host = "localhost";
 $user = "root";
 $pass = "";
-$dbname = "favaour_hub_db";
+$dbname = "food_hub_db";
 
 $conn = new mysqli($host, $user, $pass, $dbname);
 
