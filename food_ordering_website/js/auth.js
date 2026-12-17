@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
             StorageManager.saveUsers(users);
             Session.create(newUser);
 
-            showGlobalToast("Account created! Welcome to Food Hub.");
+            showGlobalToast("Account created! Welcome to Flavour Hub.");
             setTimeout(() => window.location.href = "home.html", 1000);
         });
     }
