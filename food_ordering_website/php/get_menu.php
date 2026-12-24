@@ -1,57 +1,40 @@
 <?php
-header("Content-Type: application/json");
-header("Access-Control-Allow-Origin: *");
+header('Content-Type: application/json; charset=utf-8');
+require_once 'db_connect.php';
 
-require_once "db_connect.php";
+$category = isset($_GET['category']) ? trim($_GET['category']) : '';
 
-$category = isset($_GET['category']) ? trim($_GET['category']) : 'All';
-$search   = isset($_GET['search']) ? trim($_GET['search']) : '';
-
-$sql = "SELECT item_id AS id, name, category, price, rating, prep_time AS prepTime, badge, description, image_url AS image FROM menu_items WHERE 1=1";
-$params = [];
-$types  = "";
-
-if ($category !== '' && strcasecmp($category, 'All') !== 0) {
-    $sql .= " AND category = ?";
-    $params[] = $category;
-    $types .= "s";
+if ($category !== '' && strtolower($category) !== 'all') {
+    $stmt = $conn->prepare("SELECT * FROM menu_items WHERE category = ? ORDER BY id ASC");
+    $stmt->bind_param("s", $category);
+    $stmt->execute();
+    $result = $stmt->get_result();
+} else {
+    $result = $conn->query("SELECT * FROM menu_items ORDER BY id ASC");
 }
 
-if ($search !== '') {
-    $sql .= " AND (name LIKE ? OR description LIKE ? OR category LIKE ?)";
-    $like = "%" . $search . "%";
-    $params[] = $like;
-    $params[] = $like;
-    $params[] = $like;
-    $types .= "sss";
+if (!$result) {
+    http_response_code(500);
+    echo json_encode([
+        "status" => "error",
+        "message" => "Failed to fetch menu items: " . $conn->error
+    ]);
+    exit;
 }
 
-$stmt = $conn->prepare($sql);
-
-if (!empty($params)) {
-    $stmt->bind_param($types, ...$params);
-}
-
-$stmt->execute();
-$result = $stmt->get_result();
-
-$menu = [];
-
-if ($result && $result->num_rows > 0) {
-    while ($row = $result->fetch_assoc()) {
-        $row['id'] = (int)$row['id'];
-        $row['price'] = (int)$row['price'];
-        $row['rating'] = (float)$row['rating'];
-        $menu[] = $row;
-    }
+$items = [];
+while ($row = $result->fetch_assoc()) {
+    $items[] = $row;
 }
 
 echo json_encode([
     "status" => "success",
-    "count"  => count($menu),
-    "items"  => $menu
+    "count" => count($items),
+    "data" => $items
 ]);
 
-$stmt->close();
+if (isset($stmt)) {
+    $stmt->close();
+}
 $conn->close();
 ?>
