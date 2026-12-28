@@ -1,48 +1,38 @@
 <?php
-header('Content-Type: application/json');
+header('Content-Type: application/json; charset=utf-8');
 require_once 'db_connect.php';
 
 $code = isset($_GET['code']) ? strtoupper(trim($_GET['code'])) : '';
 
 if ($code === '') {
+    http_response_code(400);
     echo json_encode([
-        'status' => 'error',
-        'valid' => false,
-        'message' => 'Promo code is required.'
+        "status" => "error",
+        "message" => "Please enter a promo code."
     ]);
     exit;
 }
 
-$stmt = $conn->prepare("SELECT code, discount_percent FROM promo_codes WHERE UPPER(code) = ? LIMIT 1");
-if (!$stmt) {
-    echo json_encode([
-        'status' => 'error',
-        'valid' => false,
-        'message' => 'Database query preparation failed.'
-    ]);
-    exit;
-}
+// Available promo codes
+$promos = [
+    "FLAVOUR20" => 20, // 20% off
+    "WELCOME10" => 10  // 10% off
+];
 
-$stmt->bind_param("s", $code);
-$stmt->execute();
-$result = $stmt->get_result();
-
-if ($row = $result->fetch_assoc()) {
+if (array_key_exists($code, $promos)) {
     echo json_encode([
-        'status' => 'success',
-        'valid' => true,
-        'code' => $row['code'],
-        'discount_percent' => (int)$row['discount_percent'],
-        'message' => "Promo code {$row['code']} applied!"
+        "status" => "success",
+        "code" => $code,
+        "discount_percent" => $promos[$code],
+        "message" => "Promo code applied! {$promos[$code]}% discount."
     ]);
 } else {
+    http_response_code(404);
     echo json_encode([
-        'status' => 'error',
-        'valid' => false,
-        'message' => 'Invalid or expired promo code.'
+        "status" => "error",
+        "message" => "Invalid or expired promo code."
     ]);
 }
 
-$stmt->close();
 $conn->close();
 ?>
